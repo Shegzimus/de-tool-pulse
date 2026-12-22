@@ -80,6 +80,9 @@ class Settings(BaseSettings):
     reddit_snapshot_window_hours: int = Field(default=72, ge=1)
     hn_backfill_days: int = Field(default=90, ge=1)
 
+    # Data quality.
+    quarantine_max_ratio: float = Field(default=0.05, ge=0, le=1)
+
     # LLM enrichment.
     anthropic_api_key: SecretStr | None = None
     llm_model: str = "claude-haiku-5-5"

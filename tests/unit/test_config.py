@@ -26,6 +26,7 @@ def test_defaults_load_with_no_environment_at_all() -> None:
     assert settings.environment == "dev"
     assert settings.llm_model == "claude-haiku-5-5"
     assert settings.enrich_daily_cap == 200
+    assert settings.quarantine_max_ratio == 0.05
     assert settings.reddit_subreddits == ["dataengineering", "bigdata", "apachespark"]
     assert settings.llm_input_usd_per_mtok == Decimal("0.10")
     assert settings.llm_prices_verified_on == date(2026, 11, 3)
@@ -103,6 +104,7 @@ def test_subreddits_parse_from_a_comma_separated_string(monkeypatch: pytest.Monk
         ("ENRICH_DAILY_CAP", "-1"),
         ("REDDIT_SNAPSHOT_WINDOW_HOURS", "0"),
         ("BATCH_DISCOUNT", "1.5"),
+        ("QUARANTINE_MAX_RATIO", "1.5"),
         ("ENVIRONMENT", "staging"),
     ],
 )
