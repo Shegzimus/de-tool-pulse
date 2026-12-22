@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install hooks fmt lint typecheck test check
+.PHONY: help install hooks env fmt lint typecheck test check
 
 help:  ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -9,6 +9,10 @@ install:  ## Create .venv and install all dependencies from the lockfile
 
 hooks:  ## Install the git pre-commit hooks
 	uv run pre-commit install
+
+env:  ## Create .env from .env.example if it does not exist yet
+	@if [ -f .env ]; then echo ".env already exists, leaving it untouched"; \
+	else cp .env.example .env && echo "Created .env. Replace the REPLACE_ME_ values (see MANUAL_STEPS.local.md)."; fi
 
 fmt:  ## Format and auto-fix with ruff
 	uv run ruff format .
