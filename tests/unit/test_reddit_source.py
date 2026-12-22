@@ -4,7 +4,6 @@ import logging
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any, cast
 
 import httpx
 import pytest
@@ -18,6 +17,7 @@ from pulse.models import RawRedditPost
 from pulse.quality.quarantine import validate_records
 from pulse.sources.base import TimeWindow
 from pulse.sources.reddit import API_BASE, MAX_WAIT_SECONDS, TOKEN_URL, RedditSource
+from tests.unit.conftest import requests_to
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "reddit"
 NOW = datetime(2026, 12, 22, 6, 0, tzinfo=UTC)
@@ -36,12 +36,6 @@ PAGE1 = fixture("new_page1.json")
 PAGE2 = fixture("new_page2.json")
 TOKEN = fixture("token.json")
 EMPTY: dict[str, JsonValue] = {"kind": "Listing", "data": {"after": None, "children": []}}
-
-
-def requests_to(router: respx.MockRouter, name: str) -> list[httpx.Request]:
-    """Requests received by a named route (respx's call objects are untyped)."""
-    calls: list[Any] = list(router.routes[name].calls)
-    return [cast("httpx.Request", call.request) for call in calls]
 
 
 class Clock:
@@ -386,7 +380,7 @@ def test_client_errors_fail_immediately_without_retrying(
     router: respx.MockRouter, source: RedditSource, status: int
 ) -> None:
     router.routes["listing"].mock(return_value=httpx.Response(status))
-    with pytest.raises(SourceError, match=rf"HTTP {status}.*r/dataengineering"):
+    with pytest.raises(SourceError, match=rf"r/dataengineering failed \(HTTP {status}\)"):
         ids(source.fetch(WINDOW))
     assert router.routes["listing"].call_count == 1
 

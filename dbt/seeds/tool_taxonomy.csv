@@ -1,0 +1,40 @@
+tool,category,aliases_regex,ambiguous_aliases_regex,context_regex
+dbt,transformation,\bdbt\b,,
+SQLMesh,transformation,\bsqlmesh\b,,
+Airflow,orchestration,\bairflow\b,,
+Dagster,orchestration,\bdagster\b,,
+Prefect,orchestration,\bprefect\b,,
+Iceberg,table_format,\bapache iceberg\b|\biceberg (?:tables?|catalog|rest|format|spec)\b,\biceberg\b,\b(?:data|tables?|parquet|lakehouse|spark|catalog|snapshots?|s3|athena|trino|dremio|snowflake|flink)\b
+Delta Lake,table_format,\bdelta ?lake\b,\bdelta\b,\b(?:databricks|spark|parquet|lakehouse|tables?|data|lake|s3)\b
+Hudi,table_format,\bapache hudi\b|\bhudi\b,,
+DuckDB,query_engine,\bduckdb\b,,
+Trino,query_engine,\btrino\b|\bstarburst\b,,
+Presto,query_engine,\bprestodb\b|\bprestosql\b,\bpresto\b,\b(?:sql|quer(?:y|ies)|trino|hive|data|facebook|distributed)\b
+Athena,query_engine,\bamazon athena\b|\baws athena\b,\bathena\b,\b(?:aws|s3|glue|sql|quer(?:y|ies)|presto|trino|iceberg)\b
+Spark,processing,\bapache spark\b|\bpyspark\b|\bspark (?:sql|streaming|structured streaming)\b,\bspark\b,\b(?:data|etl|cluster|sql|python|scala|databricks|dataframes?|executors?|jobs?|hadoop|pipelines?)\b
+Flink,processing,\bapache flink\b|\bpyflink\b|\bflink\b,,
+Beam,processing,\bapache beam\b,,
+Polars,processing,\bpolars\b,,
+Pandas,processing,\bpandas (?:dataframes?|library)\b,\bpandas\b,\b(?:python|dataframes?|numpy|data|csv|jupyter|arrow)\b
+Dask,processing,\bdask\b,,
+Hive,processing,\bapache hive\b|\bhive metastore\b|\bhiveql\b,\bhive\b,\b(?:hadoop|metastore|sql|quer(?:y|ies)|tables?|spark|hdfs|data)\b
+Hadoop,processing,\bhadoop\b|\bhdfs\b,,
+Kafka,streaming,\bapache kafka\b|\bkafka (?:connect|streams|topics?|brokers?|consumers?|producers?)\b,\bkafka\b,\b(?:streams?|streaming|events?|data|brokers?|topics?|messages?|queues?|pipelines?)\b
+Redpanda,streaming,\bredpanda\b,,
+Pulsar,streaming,\bapache pulsar\b,\bpulsar\b,\b(?:streaming|messaging|kafka|brokers?|topics?|events?)\b
+Debezium,ingestion,\bdebezium\b,,
+Fivetran,ingestion,\bfivetran\b,,
+Airbyte,ingestion,\bairbyte\b,,
+Snowflake,warehouse,\bsnowflake (?:data|db|cortex|snowpark)\b|\bsnowpark\b,\bsnowflake\b,\b(?:warehouses?|sql|dbt|databases?|quer(?:y|ies)|bigquery|redshift|databricks|data|cost|credits)\b
+BigQuery,warehouse,\bbigquery\b|\bbig query\b,,
+Redshift,warehouse,\bamazon redshift\b|\baws redshift\b|\bredshift (?:cluster|spectrum|serverless)\b,\bredshift\b,\b(?:aws|amazon|sql|warehouse|data|query|s3|postgres)\b
+Databricks,platform,\bdatabricks\b,,
+ClickHouse,database,\bclickhouse\b,,
+PostgreSQL,database,\bpostgres(?:ql)?\b,,
+MongoDB,database,\bmongodb\b,,
+Great Expectations,quality,\bgreat_expectations\b,\bgreat expectations\b,\b(?:data|quality|validation|pipelines?|dbt|python|tests?)\b
+Metabase,bi,\bmetabase\b,,
+Superset,bi,\bapache superset\b,\bsuperset\b,\b(?:dashboards?|bi|sql|charts?|data|visuali[sz]ation)\b
+Looker,bi,\blookml\b|\blooker studio\b|\bgoogle looker\b,\blooker\b,\b(?:dashboards?|bi|sql|data|explores?)\b
+Tableau,bi,\btableau\b,,
+Power BI,bi,\bpower ?bi\b,,

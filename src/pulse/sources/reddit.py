@@ -23,41 +23,33 @@ from typing import Self
 
 import httpx
 from pydantic import BaseModel, JsonValue, ValidationError
-from tenacity import (
-    RetryCallState,
-    Retrying,
-    retry_if_exception_type,
-    stop_after_attempt,
-    wait_exponential_jitter,
-)
 
 from pulse import __version__
 from pulse.config import OptionalSettingName, Settings
-from pulse.errors import RateLimited, SourceError
+from pulse.errors import SourceError
 from pulse.logging import get_logger
 from pulse.models import RawRedditPost, SourceName
 from pulse.sources.base import TimeWindow
+from pulse.sources.retry import (
+    MAX_WAIT_SECONDS,
+    TransientError,
+    make_retrying,
+    parse_seconds,
+    raise_for_status,
+)
 
 TOKEN_URL = "https://www.reddit.com/api/v1/access_token"  # noqa: S105 - a URL, not a secret
 API_BASE = "https://oauth.reddit.com"
 PAGE_SIZE = 100
 MAX_PAGES = 10  # Reddit listings stop after roughly 1000 posts
-MAX_WAIT_SECONDS = 120.0
 HTTP_UNAUTHORIZED = 401
 HTTP_FORBIDDEN = 403
-HTTP_TOO_MANY_REQUESTS = 429
-HTTP_BAD_REQUEST = 400
-HTTP_SERVER_ERROR = 500
 TOKEN_EARLY_REFRESH = timedelta(seconds=60)
 
 log = get_logger(__name__)
 
 
-class _TransientError(SourceError):
-    """A failure worth retrying (5xx, network error). Never escapes unless retries run out."""
-
-
-class _TokenExpiredError(_TransientError):
+class _TokenExpiredError(TransientError):
     """The API rejected our token; fetch a new one and retry."""
 
 
@@ -80,16 +72,6 @@ class _TokenResponse(BaseModel):
     expires_in: int
 
 
-def _seconds(value: str | None) -> float | None:
-    """Parse a header holding a number of seconds, or return None."""
-    if value is None:
-        return None
-    try:
-        return max(float(value), 0.0)
-    except ValueError:
-        return None
-
-
 def _created_at(record: Mapping[str, JsonValue]) -> datetime | None:
     """Return a record's creation time, or None if it is missing or not a sane timestamp."""
     created = record.get("created_utc")
@@ -99,14 +81,6 @@ def _created_at(record: Mapping[str, JsonValue]) -> datetime | None:
         return datetime.fromtimestamp(created, UTC)
     except (OverflowError, OSError, ValueError):
         return None
-
-
-def _retry_wait(state: RetryCallState) -> float:
-    """Wait as long as the server asked, else back off exponentially with jitter."""
-    error = state.outcome.exception() if state.outcome is not None else None
-    if isinstance(error, RateLimited) and error.retry_after is not None:
-        return min(error.retry_after, MAX_WAIT_SECONDS)
-    return wait_exponential_jitter(initial=1.0, max=30.0)(state)
 
 
 class RedditSource:
@@ -141,13 +115,7 @@ class RedditSource:
         self._sleep = sleep
         self._token: str | None = None
         self._token_expires_at: datetime = datetime.min.replace(tzinfo=UTC)
-        self._retrying = Retrying(
-            retry=retry_if_exception_type((RateLimited, _TransientError)),
-            stop=stop_after_attempt(max_attempts),
-            wait=_retry_wait,
-            sleep=sleep,
-            reraise=True,
-        )
+        self._retrying = make_retrying(max_attempts=max_attempts, sleep=sleep)
 
     @classmethod
     def from_settings(cls, settings: Settings, *, subreddit: str) -> Self | None:
@@ -273,7 +241,7 @@ class RedditSource:
             )
         except httpx.TransportError as error:
             msg = f"Network error talking to Reddit: {type(error).__name__}"
-            raise _TransientError(msg) from error
+            raise TransientError(msg) from error
         self._raise_for_status(response)
         self._throttle(response)
         return response
@@ -290,7 +258,7 @@ class RedditSource:
             )
         except httpx.TransportError as error:
             msg = f"Network error getting a Reddit token: {type(error).__name__}"
-            raise _TransientError(msg) from error
+            raise TransientError(msg) from error
         if response.status_code in (HTTP_UNAUTHORIZED, HTTP_FORBIDDEN):
             msg = (
                 "Reddit rejected the client credentials. "
@@ -309,29 +277,16 @@ class RedditSource:
         return self._token
 
     def _raise_for_status(self, response: httpx.Response) -> None:
-        status = response.status_code
-        if status == HTTP_TOO_MANY_REQUESTS:
-            retry_after = _seconds(response.headers.get("retry-after"))
-            if retry_after is None:
-                retry_after = _seconds(response.headers.get("x-ratelimit-reset"))
-            log.warning("reddit_rate_limited", retry_after=retry_after)
-            msg = "Reddit rate limit hit (HTTP 429)"
-            raise RateLimited(msg, retry_after=retry_after)
-        if status == HTTP_UNAUTHORIZED:
+        if response.status_code == HTTP_UNAUTHORIZED:
             self._token = None
             msg = "Reddit rejected the access token"
             raise _TokenExpiredError(msg)
-        if status >= HTTP_SERVER_ERROR:
-            msg = f"Reddit server error (HTTP {status})"
-            raise _TransientError(msg)
-        if status >= HTTP_BAD_REQUEST:
-            msg = f"Reddit request failed (HTTP {status}) for r/{self._subreddit}"
-            raise SourceError(msg)
+        raise_for_status(response, target=f"Reddit r/{self._subreddit}")
 
     def _throttle(self, response: httpx.Response) -> None:
         """Sleep until the rate-limit window resets if the remaining budget is spent."""
-        remaining = _seconds(response.headers.get("x-ratelimit-remaining"))
-        reset = _seconds(response.headers.get("x-ratelimit-reset"))
+        remaining = parse_seconds(response.headers.get("x-ratelimit-remaining"))
+        reset = parse_seconds(response.headers.get("x-ratelimit-reset"))
         if remaining is not None and remaining < 1 and reset is not None:
             wait = min(reset, MAX_WAIT_SECONDS)
             log.info("reddit_throttling", sleep_seconds=wait)

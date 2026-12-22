@@ -1,0 +1,189 @@
+[
+  {
+    "objectID": "40000001",
+    "title": "dbt Core 1.10 released: what changed",
+    "url": "https://example.com/dbt-110",
+    "author": "fixture_author",
+    "points": 210,
+    "num_comments": 88,
+    "created_at": "2026-12-21T00:00:00.000Z",
+    "created_at_i": 1797915600,
+    "story_text": null,
+    "_tags": [
+      "story",
+      "author_fixture_author",
+      "story_40000001"
+    ],
+    "relevancy_score": 100
+  },
+  {
+    "objectID": "40000002",
+    "title": "Show HN: I built a cat photo organiser",
+    "url": "https://example.com/cats",
+    "author": "fixture_author",
+    "points": 10,
+    "num_comments": 3,
+    "created_at": "2026-12-21T00:00:00.000Z",
+    "created_at_i": 1797912000,
+    "story_text": null,
+    "_tags": [
+      "story",
+      "author_fixture_author",
+      "story_40000002"
+    ],
+    "relevancy_score": 100
+  },
+  {
+    "objectID": "40000003",
+    "title": "Apache Iceberg 1.9 and the REST catalog",
+    "url": "https://example.com/iceberg",
+    "author": "fixture_author",
+    "points": 95,
+    "num_comments": 3,
+    "created_at": "2026-12-21T00:00:00.000Z",
+    "created_at_i": 1797890400,
+    "story_text": null,
+    "_tags": [
+      "story",
+      "author_fixture_author",
+      "story_40000003"
+    ],
+    "relevancy_score": 100
+  },
+  {
+    "objectID": "40000004",
+    "title": "Spark joy: tidying your desk",
+    "url": "https://example.com/tidy",
+    "author": "fixture_author",
+    "points": 10,
+    "num_comments": 3,
+    "created_at": "2026-12-21T00:00:00.000Z",
+    "created_at_i": 1797847200,
+    "story_text": null,
+    "_tags": [
+      "story",
+      "author_fixture_author",
+      "story_40000004"
+    ],
+    "relevancy_score": 100
+  },
+  {
+    "objectID": "40000005",
+    "title": "Ask HN: Why is Spark so slow on our cluster?",
+    "url": null,
+    "author": "fixture_author",
+    "points": 40,
+    "num_comments": 51,
+    "created_at": "2026-12-21T00:00:00.000Z",
+    "created_at_i": 1797811200,
+    "story_text": "We run jobs nightly and they keep failing.",
+    "_tags": [
+      "story",
+      "author_fixture_author",
+      "story_40000005"
+    ],
+    "relevancy_score": 100
+  },
+  {
+    "objectID": "40000006",
+    "title": "The tip of the iceberg: how the Titanic sank",
+    "url": "https://example.com/titanic",
+    "author": "fixture_author",
+    "points": 10,
+    "num_comments": 3,
+    "created_at": "2026-12-21T00:00:00.000Z",
+    "created_at_i": 1797775200,
+    "story_text": null,
+    "_tags": [
+      "story",
+      "author_fixture_author",
+      "story_40000006"
+    ],
+    "relevancy_score": 100
+  },
+  {
+    "objectID": "40000007",
+    "title": null,
+    "url": null,
+    "author": "fixture_author",
+    "points": 10,
+    "num_comments": 3,
+    "created_at": "2026-12-21T00:00:00.000Z",
+    "created_at_i": 1797739200,
+    "story_text": null,
+    "_tags": [
+      "story",
+      "author_fixture_author",
+      "story_40000007"
+    ],
+    "relevancy_score": 100
+  },
+  {
+    "objectID": "40000008",
+    "title": "Franz Kafka's The Trial: a retrospective",
+    "url": "https://example.com/kafka-book",
+    "author": "fixture_author",
+    "points": 10,
+    "num_comments": 3,
+    "created_at": "2026-12-21T00:00:00.000Z",
+    "created_at_i": 1797703200,
+    "story_text": null,
+    "_tags": [
+      "story",
+      "author_fixture_author",
+      "story_40000008"
+    ],
+    "relevancy_score": 100
+  },
+  {
+    "objectID": "40000009",
+    "title": "Interesting benchmark results",
+    "url": "https://duckdb.org/2026/12/benchmark",
+    "author": "fixture_author",
+    "points": 10,
+    "num_comments": 3,
+    "created_at": "2026-12-21T00:00:00.000Z",
+    "created_at_i": 1797685200,
+    "story_text": null,
+    "_tags": [
+      "story",
+      "author_fixture_author",
+      "story_40000009"
+    ],
+    "relevancy_score": 100
+  },
+  {
+    "objectID": "40000010",
+    "title": "Hudi vs Delta Lake: a comparison",
+    "url": "https://example.com/lakes",
+    "author": "fixture_author",
+    "points": 10,
+    "num_comments": 3,
+    "created_at": "2026-12-21T00:00:00.000Z",
+    "created_at_i": 1797559200,
+    "story_text": null,
+    "_tags": [
+      "story",
+      "author_fixture_author",
+      "story_40000010"
+    ],
+    "relevancy_score": 100
+  },
+  {
+    "objectID": "40000011",
+    "title": "Dagster 2.0 released",
+    "url": "https://example.com/dagster",
+    "author": "fixture_author",
+    "points": 70,
+    "num_comments": 3,
+    "created_at": "2026-12-21T00:00:00.000Z",
+    "created_at_i": 1797897600,
+    "story_text": null,
+    "_tags": [
+      "story",
+      "author_fixture_author",
+      "story_40000011"
+    ],
+    "relevancy_score": 100
+  }
+]
