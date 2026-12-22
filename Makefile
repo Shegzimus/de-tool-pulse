@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install hooks env fmt lint typecheck test check
+.PHONY: help install hooks env fmt lint typecheck test check smoke-reddit
 
 help:  ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -29,3 +29,6 @@ test:  ## Run tests with coverage
 	uv run pytest
 
 check: lint typecheck test  ## Everything CI runs
+
+smoke-reddit:  ## Live call: fetch a few real posts (needs Reddit credentials in .env)
+	uv run python -m scripts.smoke_reddit
