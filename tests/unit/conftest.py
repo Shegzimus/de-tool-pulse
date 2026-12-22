@@ -1,6 +1,9 @@
 from collections.abc import Callable
+from typing import Any, cast
 
+import httpx
 import pytest
+import respx
 from pydantic import JsonValue
 
 from pulse.config import Settings, get_settings
@@ -68,3 +71,9 @@ def hn_payload() -> PayloadFactory:
         return hit
 
     return build
+
+
+def requests_to(router: respx.MockRouter, name: str) -> list[httpx.Request]:
+    """Requests received by a named route (respx's call objects are untyped)."""
+    calls: list[Any] = list(router.routes[name].calls)
+    return [cast("httpx.Request", call.request) for call in calls]

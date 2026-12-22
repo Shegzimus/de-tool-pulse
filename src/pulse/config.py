@@ -28,6 +28,7 @@ from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 from pulse.errors import ConfigError
+from pulse.taxonomy import default_taxonomy_path
 
 PLACEHOLDER_PREFIX = "REPLACE_ME_"
 MANUAL_STEPS_FILE = "MANUAL_STEPS.local.md"
@@ -79,6 +80,8 @@ class Settings(BaseSettings):
     )
     reddit_snapshot_window_hours: int = Field(default=72, ge=1)
     hn_backfill_days: int = Field(default=90, ge=1)
+    hn_snapshot_window_hours: int = Field(default=72, ge=1)
+    taxonomy_path: Path = Field(default_factory=default_taxonomy_path)
 
     # Data quality.
     quarantine_max_ratio: float = Field(default=0.05, ge=0, le=1)
