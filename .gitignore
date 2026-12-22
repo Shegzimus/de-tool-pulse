@@ -1,0 +1,42 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets and local-only files. Real values live here, never in tracked files.
+.env
+.env.*
+!.env.example
+*.local.md
+config/
+*.tfvars
+!*.tfvars.example
+
+# Runtime output
+logs/
+*.log
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# dbt
+target/
+dbt_packages/
+
+# Dashboard
+dashboard/.evidence/
+dashboard/node_modules/
+dashboard/build/
+dashboard/sources/**/*.parquet
+
+# Editors and OS
+.idea/
+.DS_Store
