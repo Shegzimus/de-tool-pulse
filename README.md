@@ -43,6 +43,19 @@ It ingests posts from Reddit and Hacker News, lands them in an S3 data lake, mod
 | 19 | Dashboard |
 | 20 | Documentation and architecture decision records |
 
+## Development
+
+Requires [uv](https://docs.astral.sh/uv/). Python 3.12 is selected automatically from `.python-version`.
+
+```bash
+make install   # create .venv from the lockfile
+make hooks     # install git pre-commit hooks
+make check     # ruff format and lint, strict pyright, pytest with coverage
+make fmt       # auto-format and auto-fix
+```
+
+Type checking uses strict pyright, configured once in `pyproject.toml`. VS Code with Pylance reads the same configuration, so the editor and CI report identical errors. Open the folder in VS Code and accept the recommended extensions.
+
 ## License
 
 MIT
