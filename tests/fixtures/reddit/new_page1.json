@@ -1,0 +1,105 @@
+{
+  "kind": "Listing",
+  "data": {
+    "after": "t3_r3cccc",
+    "before": null,
+    "dist": 4,
+    "modhash": "",
+    "geo_filter": "",
+    "children": [
+      {
+        "kind": "t3",
+        "data": {
+          "id": "r1aaaa",
+          "name": "t3_r1aaaa",
+          "title": "How are you handling schema drift in Iceberg tables?",
+          "score": 42,
+          "ups": 42,
+          "num_comments": 17,
+          "author": "fixture_user_1",
+          "created_utc": 1797915600.0,
+          "created": 1797915600.0,
+          "url": "https://www.reddit.com/r/dataengineering/comments/r1aaaa/post/",
+          "over_18": false,
+          "edited": false,
+          "spoiler": false,
+          "stickied": false,
+          "selftext": "We run dbt on Athena and keep hitting this.",
+          "subreddit": "dataengineering",
+          "subreddit_id": "t5_36en4",
+          "permalink": "/r/dataengineering/comments/r1aaaa/post/",
+          "upvote_ratio": 0.94,
+          "domain": "self.dataengineering",
+          "is_self": true,
+          "link_flair_text": "Discussion",
+          "total_awards_received": 0,
+          "gilded": 0
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "id": "r2bbbb",
+          "name": "t3_r2bbbb",
+          "title": "Airflow 3 migration: what broke for you?",
+          "score": 120,
+          "ups": 120,
+          "num_comments": 64,
+          "author": "fixture_user_2",
+          "created_utc": 1797901200.0,
+          "created": 1797901200.0,
+          "url": "https://www.reddit.com/r/dataengineering/comments/r2bbbb/post/",
+          "over_18": false,
+          "edited": false,
+          "spoiler": false,
+          "stickied": false,
+          "selftext": "",
+          "subreddit": "dataengineering",
+          "subreddit_id": "t5_36en4",
+          "permalink": "/r/dataengineering/comments/r2bbbb/post/",
+          "upvote_ratio": 0.94,
+          "domain": "self.dataengineering",
+          "is_self": true,
+          "link_flair_text": "Discussion",
+          "total_awards_received": 0,
+          "gilded": 0
+        }
+      },
+      {
+        "kind": "t5",
+        "data": {
+          "display_name": "dataengineering"
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "id": "r3cccc",
+          "name": "t3_r3cccc",
+          "title": "dbt vs SQLMesh for a small team",
+          "score": 77,
+          "ups": 77,
+          "num_comments": 31,
+          "author": "fixture_user_3",
+          "created_utc": 1797811200.0,
+          "created": 1797811200.0,
+          "url": "https://www.reddit.com/r/dataengineering/comments/r3cccc/post/",
+          "over_18": false,
+          "edited": 1797830000.0,
+          "spoiler": false,
+          "stickied": false,
+          "selftext": "Edit: added our team size.",
+          "subreddit": "dataengineering",
+          "subreddit_id": "t5_36en4",
+          "permalink": "/r/dataengineering/comments/r3cccc/post/",
+          "upvote_ratio": 0.94,
+          "domain": "self.dataengineering",
+          "is_self": true,
+          "link_flair_text": "Discussion",
+          "total_awards_received": 0,
+          "gilded": 0
+        }
+      }
+    ]
+  }
+}

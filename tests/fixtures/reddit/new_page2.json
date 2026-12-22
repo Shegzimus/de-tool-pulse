@@ -1,0 +1,99 @@
+{
+  "kind": "Listing",
+  "data": {
+    "after": "t3_r5eeee",
+    "before": null,
+    "dist": 3,
+    "modhash": "",
+    "geo_filter": "",
+    "children": [
+      {
+        "kind": "t3",
+        "data": {
+          "id": "r3cccc",
+          "name": "t3_r3cccc",
+          "title": "dbt vs SQLMesh for a small team",
+          "score": 77,
+          "ups": 77,
+          "num_comments": 31,
+          "author": "fixture_user_3",
+          "created_utc": 1797811200.0,
+          "created": 1797811200.0,
+          "url": "https://www.reddit.com/r/dataengineering/comments/r3cccc/post/",
+          "over_18": false,
+          "edited": 1797830000.0,
+          "spoiler": false,
+          "stickied": false,
+          "selftext": "Edit: added our team size.",
+          "subreddit": "dataengineering",
+          "subreddit_id": "t5_36en4",
+          "permalink": "/r/dataengineering/comments/r3cccc/post/",
+          "upvote_ratio": 0.94,
+          "domain": "self.dataengineering",
+          "is_self": true,
+          "link_flair_text": "Discussion",
+          "total_awards_received": 0,
+          "gilded": 0
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "id": "r4dddd",
+          "name": "t3_r4dddd",
+          "title": "Is DuckDB production ready for batch ETL?",
+          "score": 15,
+          "ups": 15,
+          "num_comments": 9,
+          "author": null,
+          "created_utc": 1797703200.0,
+          "created": 1797703200.0,
+          "url": "https://www.reddit.com/r/dataengineering/comments/r4dddd/post/",
+          "over_18": false,
+          "edited": false,
+          "spoiler": false,
+          "stickied": false,
+          "selftext": "",
+          "subreddit": "dataengineering",
+          "subreddit_id": "t5_36en4",
+          "permalink": "/r/dataengineering/comments/r4dddd/post/",
+          "upvote_ratio": 0.94,
+          "domain": "self.dataengineering",
+          "is_self": true,
+          "link_flair_text": "Discussion",
+          "total_awards_received": 0,
+          "gilded": 0
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "id": "r5eeee",
+          "name": "t3_r5eeee",
+          "title": "Spark vs Polars for 50GB of parquet",
+          "score": 8,
+          "ups": 8,
+          "num_comments": 4,
+          "author": "fixture_user_5",
+          "created_utc": 1797559200.0,
+          "created": 1797559200.0,
+          "url": "https://www.reddit.com/r/dataengineering/comments/r5eeee/post/",
+          "over_18": false,
+          "edited": false,
+          "spoiler": false,
+          "stickied": false,
+          "selftext": "",
+          "subreddit": "dataengineering",
+          "subreddit_id": "t5_36en4",
+          "permalink": "/r/dataengineering/comments/r5eeee/post/",
+          "upvote_ratio": 0.94,
+          "domain": "self.dataengineering",
+          "is_self": true,
+          "link_flair_text": "Discussion",
+          "total_awards_received": 0,
+          "gilded": 0
+        }
+      }
+    ]
+  }
+}
