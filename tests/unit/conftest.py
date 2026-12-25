@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any, cast
 
 import httpx
@@ -15,6 +16,22 @@ def isolated_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     for field_name in Settings.model_fields:
         monkeypatch.delenv(field_name.upper(), raising=False)
     get_settings.cache_clear()
+
+
+@pytest.fixture(autouse=True)
+def no_real_aws(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Make it impossible for a test to reach a real AWS account.
+
+    Fake credentials replace any real ones, and the shared credentials and config
+    files are pointed at nonexistent paths. Tests that exercise AWS code must still
+    use ``moto`` or a botocore ``Stubber``; this is the safety net if one forgets.
+    """
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "testing")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "testing")
+    monkeypatch.setenv("AWS_SESSION_TOKEN", "testing")
+    monkeypatch.setenv("AWS_DEFAULT_REGION", "us-east-1")
+    monkeypatch.setenv("AWS_SHARED_CREDENTIALS_FILE", str(tmp_path / "no-credentials"))
+    monkeypatch.setenv("AWS_CONFIG_FILE", str(tmp_path / "no-config"))
 
 
 type PayloadFactory = Callable[..., dict[str, JsonValue]]
